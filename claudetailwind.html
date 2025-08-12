@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Fan — Architecture & Voyage</title>
+    <meta name="description"
+        content="El Fan - Studio d'architecture. Une expérience narrative, entre héritage et vision contemporaine." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        magenta: '#e6007e',
+                        dark: '#0b0b0b',
+                        muted: '#6b6b6b',
+                        sand: '#fbf7f2',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.9s cubic-bezier(0.16, 0.9, 0.32, 1)',
+                        'slide-up': 'slideUp 0.9s cubic-bezier(0.16, 0.9, 0.32, 1)',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(16px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(32px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-bg {
+            background: url('bg.jpg') center/cover fixed no-repeat;
+        }
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: url('elfan.png') center/contain no-repeat;
+            opacity: 0.6;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.25));
+            backdrop-filter: blur(3px);
+            z-index: 2;
+        }
+
+        .motif-strip {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.4;
+            background-image: url('bg.jpg');
+            background-size: 220px 220px;
+            transform: rotate(45deg);
+            mix-blend-mode: multiply;
+            filter: grayscale(0.2) saturate(1.1);
+            z-index: 1;
+        }
+
+        .glass {
+            backdrop-filter: blur(6px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: all 0.9s cubic-bezier(0.16, 0.9, 0.32, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .parallax {
+            transition: transform 0.6s ease-out;
+        }
+    </style>
+</head>
+
+<body class="bg-sand text-dark antialiased">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 py-3 glass border-b border-dark/5">
+        <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <img src="elfan.png" alt="El Fan logo" class="h-11"/>
+                <div>
+                    <div class="font-extrabold text-lg">El Fan</div>
+                    <div class="text-xs text-muted">Architecture • Urbanisme • Design</div>
+                </div>
+            </div>
+            <nav class="hidden md:flex items-center gap-6">
+                <a href="#vision" class="font-bold opacity-90 hover:opacity-100 transition-opacity">Vision</a>
+                <a href="#projets" class="font-bold opacity-90 hover:opacity-100 transition-opacity">Projets</a>
+                <a href="#demarche" class="font-bold opacity-90 hover:opacity-100 transition-opacity">Démarche</a>
+                <a href="#contact"
+                    class="bg-magenta text-white px-4 py-2.5 rounded-lg font-bold hover:bg-magenta/90 transition-colors">Commencer</a>
+            </nav>
+            <!-- Mobile menu button -->
+            <button class="md:hidden p-2" onclick="toggleMobileMenu()">
+                <div class="w-6 h-0.5 bg-dark mb-1"></div>
+                <div class="w-6 h-0.5 bg-dark mb-1"></div>
+                <div class="w-6 h-0.5 bg-dark"></div>
+            </button>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-t border-dark/5">
+            <div class="px-6 py-4 space-y-3">
+                <a href="#vision" class="block font-bold opacity-90">Vision</a>
+                <a href="#projets" class="block font-bold opacity-90">Projets</a>
+                <a href="#demarche" class="block font-bold opacity-90">Démarche</a>
+                <a href="#contact"
+                    class="block bg-magenta text-white px-4 py-2.5 rounded-lg font-bold text-center">Commencer</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-bg min-h-screen flex items-center justify-center text-white relative overflow-hidden"
+            id="home">
+            <div class="motif-strip" aria-hidden="true"></div>
+            <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+                <div class="reveal" style="animation-delay: 120ms;">
+                    <div class="text-magenta font-bold tracking-wider mb-2 text-6xl uppercase">Studio El Fan</div>
+                    <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-4 leading-tight">
+                        Nous racontons l'espace.<br />
+                        <span class="font-semibold text-white/95">Vous y vivez son histoire.</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-white/95 mb-8 max-w-3xl mx-auto leading-relaxed">
+                        Chaque projet est une rencontre entre mémoire du lieu et ambition contemporaine.
+                        Nous transformons contraintes et héritage en gestes architecturaux visibles et sensibles.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                        <button onclick="scrollToId('projets')"
+                            class="bg-magenta text-white px-6 py-3.5 rounded-xl font-bold hover:bg-magenta/90 transition-colors shadow-lg shadow-magenta/20">
+                            Découvrir les projets
+                        </button>
+                        <button onclick="scrollToId('demarche')"
+                            class="bg-white/90 text-dark px-6 py-3.5 rounded-xl font-bold hover:bg-white transition-colors">
+                            Comment nous travaillons
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vision Section -->
+        <section id="vision" class="min-h-screen flex items-center py-20 lg:py-32">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                    <div class="reveal">
+                        <div class="text-magenta font-bold tracking-wider mb-2 text-sm uppercase">Notre vision</div>
+                        <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 leading-tight">
+                            Architecture ancrée, portée vers demain
+                        </h2>
+                        <p class="text-lg md:text-xl text-muted mb-6 leading-relaxed">
+                            Nous concevons avec humilité : l'ambition n'est pas d'effacer, mais d'ajouter.
+                            Nos projets nourrissent le territoire, amplifient l'expérience humaine et racontent une
+                            époque.
+                        </p>
+                        <p class="text-muted leading-relaxed">
+                            Nous croyons à la coopération entre artisans, ingénieurs et commanditaires — un chemin qui
+                            assure beauté, durabilité et sens.
+                        </p>
+                    </div>
+                    <div class="reveal parallax order-first lg:order-last">
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-2xl shadow-dark/10">
+                            <img src="projects/Image5.jpg" alt="Vision — visuel" class="w-full h-full object-cover aspect-[4/3]"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projets" class="py-20 lg:py-32">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="reveal mb-12">
+                    <div class="text-magenta font-bold tracking-wider mb-2 text-sm uppercase">Projets en lumière</div>
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">Une sélection qui montre notre portée
+                    </h2>
+                    <p class="text-muted text-lg">Territoires, hôtellerie, patrimoine et mobilier — des propositions
+                        conçues pour durer.</p>
+                </div>
+
+                <!-- Projects Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3 mb-8">
+                    <div class="lg:col-span-7 lg:row-span-2 reveal">
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-xl shadow-dark/8 h-full">
+                            <img src="projects/Image4.jpg" alt="Étude Al-Ula" class="w-full h-full object-cover aspect-[3/2] lg:aspect-[4/3]"/>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 reveal">
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-xl shadow-dark/8 h-full">
+                            <img src="projects/Image5.jpg" alt="Chandelier monumental" class="w-full h-full object-cover aspect-[3/2]"/>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 reveal">
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-xl shadow-dark/8 h-full">
+                            <img src="projects/Image6.jpg" alt="Hôtel Beni Abbes" class="w-full h-full object-cover aspect-[3/2]"/>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 reveal">
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-xl shadow-dark/8 h-full">
+                            <img src="projects/Image7.jpg" alt="Villas privées" class="w-full h-full object-cover aspect-[3/2]"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col lg:flex-row gap-6 items-start lg:items-center">
+                    <div class="flex-1">
+                        <p class="text-muted">
+                            Chaque image peut s'ouvrir en récit : contexte, enjeux, choix techniques et émotionnels.
+                            Cliquez pour lire l'étude complète.
+                        </p>
+                    </div>
+                    <div class="w-full lg:w-auto">
+                        <button onclick="scrollToId('demarche')"
+                            class="w-full lg:w-auto bg-magenta text-white px-6 py-3 rounded-xl font-bold hover:bg-magenta/90 transition-colors">
+                            Voir notre démarche
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Case Study Section -->
+        <section class="py-20 lg:py-32">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                    <div class="reveal parallax order-last lg:order-first">
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-2xl shadow-dark/10">
+                            <img src="projects/Image6.jpg" alt="Lustre — étude" class="w-full h-full object-cover aspect-[4/3]"/>
+                        </div>
+                    </div>
+                    <div class="reveal order-first lg:order-last">
+                        <div class="text-magenta font-bold tracking-wider mb-2 text-sm uppercase">Étude représentative
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-bold mb-6 leading-tight">
+                            Le lustre monumental — raconter l'échelle
+                        </h2>
+                        <p class="text-lg md:text-xl text-muted mb-6 leading-relaxed">
+                            Face à une commande d'échelle exceptionnelle, nous avons exploré matériaux, structure et
+                            savoir-faire artisanal
+                            pour créer une pièce qui dialogue avec l'architecture sacrée. Le défi : conserver l'intimité
+                            tout en célébrant la grandeur.
+                        </p>
+                        <ul class="text-muted space-y-2">
+                            <li><strong class="text-dark">Approche :</strong> prototypes, collaborations artisanales,
+                                calculs structurels.</li>
+                            <li><strong class="text-dark">Impact :</strong> un point focal iconique qui réaffirme
+                                l'identité du lieu.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Section -->
+        <section id="demarche" class="py-20 lg:py-32 bg-white/50">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="reveal text-center mb-16">
+                    <div class="text-magenta font-bold tracking-wider mb-2 text-sm uppercase">Démarche</div>
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">Nous vous guidons, pas à pas</h2>
+                    <p class="text-muted text-lg max-w-2xl mx-auto">
+                        Un parcours clair pour transformer une idée en expérience bâtie.
+                    </p>
+                </div>
+
+                <!-- Timeline -->
+                <div class="relative mb-16">
+                    <div class="h-1.5 bg-gradient-to-r from-gray-200 to-gray-300 rounded-full mx-auto max-w-4xl"></div>
+                    <div class="flex justify-between max-w-4xl mx-auto relative -mt-6">
+                        <div class="bg-white px-4 py-3 rounded-full shadow-lg font-bold text-sm whitespace-nowrap">1 —
+                            Découvrir</div>
+                        <div
+                            class="bg-white px-4 py-3 rounded-full shadow-lg font-bold text-sm whitespace-nowrap hidden sm:block">
+                            2 — Imaginer</div>
+                        <div
+                            class="bg-white px-4 py-3 rounded-full shadow-lg font-bold text-sm whitespace-nowrap hidden md:block">
+                            3 — Concevoir</div>
+                        <div class="bg-white px-4 py-3 rounded-full shadow-lg font-bold text-sm whitespace-nowrap">4 —
+                            Réaliser</div>
+                    </div>
+                </div>
+
+                <!-- Process Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-xl shadow-dark/8 reveal">
+                        <img src="projects/Image4.jpg" alt="Découvrir" class="w-full aspect-[4/3] object-cover"/>
+                        <div class="p-6">
+                            <h3 class="font-bold text-xl mb-2">Découvrir</h3>
+                            <p class="text-muted">Audits, relevés, immersion locale.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-xl shadow-dark/8 reveal">
+                        <img src="projects/Image5.jpg" alt="Imaginer" class="w-full aspect-[4/3] object-cover"/>
+                        <div class="p-6">
+                            <h3 class="font-bold text-xl mb-2">Imaginer</h3>
+                            <p class="text-muted">Esquisses, maquettes, scénarios d'usage.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-xl shadow-dark/8 reveal">
+                        <img src="projects/Image6.jpg" alt="Concevoir" class="w-full aspect-[4/3] object-cover"/>
+                        <div class="p-6">
+                            <h3 class="font-bold text-xl mb-2">Concevoir</h3>
+                            <p class="text-muted">Plans techniques, choix matériaux, détails.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-xl shadow-dark/8 reveal">
+                        <img src="projects/Image7.jpg" alt="Réaliser" class="w-full aspect-[4/3] object-cover"/>
+                        <div class="p-6">
+                            <h3 class="font-bold text-xl mb-2">Réaliser</h3>
+                            <p class="text-muted">Suivi chantier et livraison soignée.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partners & CTA Section -->
+        <section class="py-20 lg:py-32">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="reveal mb-12">
+                    <div class="text-magenta font-bold tracking-wider mb-2 text-sm uppercase">Avec qui nous travaillons
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">Partenaires, artisans, institutions</h2>
+                    <p class="text-muted text-lg mb-8">
+                        Nous tissons des alliances techniques et culturelles pour donner corps aux projets les plus
+                        exigeants.
+                    </p>
+
+                    <!-- Partner logos -->
+                    <div class="flex flex-wrap gap-6 items-center mb-12">
+                        <img src="elfan.png" alt="Logo client" class="h-11 opacity-95"/>
+                        <img src="elfan.png" alt="Logo client" class="h-11 opacity-95"/>
+                        <img src="elfan.png" alt="Logo client" class="h-11 opacity-95"/>
+                    </div>
+                </div>
+
+                <!-- CTA Card -->
+                <div
+                    class="bg-gradient-to-r from-magenta/5 to-cyan-500/5 p-8 lg:p-10 rounded-2xl shadow-xl shadow-dark/5 reveal">
+                    <div class="flex flex-col lg:flex-row items-start lg:items-center gap-8">
+                        <div class="flex-1">
+                            <h3 class="text-2xl md:text-3xl font-bold mb-4">Prêt à raconter votre projet ?</h3>
+                            <p class="text-muted text-lg">
+                                Racontez-nous brièvement votre idée ; nous proposerons un jalon de démarrage : visite,
+                                étude ou chiffrage.
+                            </p>
+                        </div>
+                        <div class="w-full lg:w-auto">
+                            <button onclick="scrollToId('contact')"
+                                class="w-full lg:w-auto bg-magenta text-white px-8 py-4 rounded-xl font-bold hover:bg-magenta/90 transition-colors">
+                                Commencer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 lg:py-32 bg-white/30">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="reveal mb-12">
+                    <div class="text-magenta font-bold tracking-wider mb-2 text-sm uppercase">Contact</div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">Parlons de votre projet</h2>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-12 lg:gap-16">
+                    <div class="lg:col-span-2 reveal">
+                        <p class="text-muted text-lg mb-6">
+                            Envoyez-nous les grandes lignes ou demandez une visite de site. Nous répondons sous 48h.
+                        </p>
+                        <div class="space-y-2">
+                            <p><strong class="text-dark">Email :</strong> contact@elfan.dz</p>
+                            <p><strong class="text-dark">Téléphone :</strong> +213 XX XX XX XX</p>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="reveal">
+                        <form onsubmit="submitContact(event)"
+                            class="bg-white p-6 lg:p-8 rounded-2xl shadow-xl shadow-dark/5 space-y-4">
+                            <div>
+                                <label class="block font-bold mb-2">Nom</label>
+                                <input name="nom" required
+                                    class="w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:border-magenta transition-colors">
+                            </div>
+                            <div>
+                                <label class="block font-bold mb-2">Email</label>
+                                <input name="email" type="email" required
+                                    class="w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:border-magenta transition-colors">
+                            </div>
+                            <div>
+                                <label class="block font-bold mb-2">Votre idée (courte)</label>
+                                <textarea name="msg" rows="5"
+                                    class="w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:border-magenta transition-colors resize-none"></textarea>
+                            </div>
+                            <button type="submit"
+                                class="w-full bg-magenta text-white py-3 rounded-xl font-bold hover:bg-magenta/90 transition-colors">
+                                Envoyer
+                            </button>
+                            <div id="form-msg" class="text-muted text-sm text-center"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-dark/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <img src="elfan.png" alt="El Fan" class="h-11"/>
+                </div>
+                <div class="text-muted text-sm text-center">
+                    © El Fan — Studio d'architecture — Tous droits réservés
+                </div>
+                <div class="text-muted text-sm">
+                    Langues: Français • العربية • English
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll helper
+        function scrollToId(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Reveal on scroll animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Parallax effect
+        let ticking = false;
+        function updateParallax() {
+            document.querySelectorAll('.parallax').forEach((el, i) => {
+                const speed = 0.1 + (i * 0.02);
+                const rect = el.getBoundingClientRect();
+                const scrolled = window.pageYOffset;
+                const rate = scrolled * -speed;
+                el.style.transform = `translate3d(0, ${rate}px, 0)`;
+            });
+            ticking = false;
+        }
+
+        function requestTick() {
+            if (!ticking) {
+                requestAnimationFrame(updateParallax);
+                ticking = true;
+            }
+        }
+
+        window.addEventListener('scroll', requestTick);
+
+        // Form submission
+        function submitContact(e) {
+            e.preventDefault();
+            const msg = document.getElementById('form-msg');
+            msg.innerText = 'Simulation: message local — merci. (Remplacez par intégration serveur)';
+            setTimeout(() => {
+                msg.innerText = 'Merci, nous vous répondrons sous 48h.';
+            }, 800);
+        }
+
+        // Close mobile menu when clicking on links
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+
+</html>

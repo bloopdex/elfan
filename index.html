@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>El Fan — Architecture & Voyage</title>
+  <meta name="description" content="El Fan - Studio d'architecture. Une expérience narrative, entre héritage et vision contemporaine."/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'magenta': '#e6007e',
+            'dark': '#0b0b0b',
+            'muted': '#6b6b6b',
+            'sand': '#fbf7f2',
+          },
+          fontFamily: {
+            'sans': ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom styles that can't be easily replaced with Tailwind */
+    .hero {
+      background: url('bg.jpg') center/cover fixed no-repeat;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      background: url('elfan.png') center/contain no-repeat;
+      opacity: 0.6;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.25));
+      backdrop-filter: blur(3px);
+      z-index: 2;
+    }
+    .motif-strip {
+      background-image: url('bg.jpg');
+      background-size: 220px 220px;
+      transform: rotate(45deg);
+      mix-blend-mode: multiply;
+      filter: grayscale(0.2) saturate(1.1);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: all 0.9s cubic-bezier(0.16, 0.9, 0.32, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+    .parallax {
+      transform: translateY(0);
+      transition: transform 0.6s ease-out;
+    }
+  </style>
+</head>
+<body class="h-full m-0 font-sans text-dark bg-sand antialiased">
+
+<header class="fixed left-0 right-0 top-0 z-50 py-3 backdrop-blur-md border-b border-dark/5" style="background: linear-gradient(180deg, rgba(255,255,255,0.5), rgba(255,255,255,0.25));">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <img src="elfan.png" alt="El Fan logo" class="h-11"/>
+      <div>
+        <div class="font-extrabold">El Fan</div>
+        <div class="text-xs text-muted">Architecture • Urbanisme • Design</div>
+      </div>
+    </div>
+    <nav class="flex items-center">
+      <a href="#vision" class="font-bold ml-4 opacity-90 hover:opacity-100 transition-opacity">Vision</a>
+      <a href="#projets" class="font-bold ml-4 opacity-90 hover:opacity-100 transition-opacity">Projets</a>
+      <a href="#demarche" class="font-bold ml-4 opacity-90 hover:opacity-100 transition-opacity">Démarche</a>
+      <a href="#contact" class="bg-magenta text-white px-4 py-2 rounded-lg ml-4 font-bold hover:bg-magenta/90 transition-colors">Commencer</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+  <!-- HERO -->
+  <section class="hero min-h-screen pt-32 pb-20 relative overflow-hidden flex items-center justify-center text-center text-white" id="home" aria-label="Présentation">
+    <div class="motif-strip absolute inset-0 pointer-events-none opacity-12" aria-hidden="true"></div>
+    <div class="relative z-10 px-12 py-12 rounded-2xl max-w-5xl" style="background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));">
+      <div class="reveal" style="transition-delay:120ms">
+        <div class="font-bold text-magenta tracking-wider mb-2">Studio El Fan</div>
+        <h1 class="text-5xl md:text-6xl font-bold mb-2 leading-tight tracking-tight" style="text-shadow: 0 18px 40px rgba(0,0,0,0.45);">
+          Nous racontons l'espace.<br/>
+          <span class="font-semibold text-white/95">Vous y vivez son histoire.</span>
+        </h1>
+        <p class="text-lg md:text-xl opacity-95 mt-2 max-w-4xl mx-auto">Chaque projet est une rencontre entre mémoire du lieu et ambition contemporaine. Nous transformons contraintes et héritage en gestes architecturaux visibles et sensibles.</p>
+        <div class="mt-5 flex gap-3 justify-center flex-wrap">
+          <button class="bg-magenta text-white px-5 py-3 rounded-xl border-0 cursor-pointer font-extrabold tracking-wide shadow-lg hover:bg-magenta/90 transition-colors" onclick="scrollToId('projets')">Découvrir les projets</button>
+          <button class="bg-white/90 text-dark px-5 py-3 rounded-xl border-0 cursor-pointer font-extrabold tracking-wide hover:bg-white transition-colors" onclick="scrollToId('demarche')">Comment nous travaillons</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision -->
+  <section id="vision" aria-label="Vision et valeurs">
+    <div class="panel">
+      <div class="col reveal">
+        <div class="eyebrow">Notre vision</div>
+        <h2>Architecture ancrée, portée vers demain</h2>
+        <p class="lead muted">Nous concevons avec humilité : l'ambition n'est pas d'effacer, mais d'ajouter. Nos projets nourrissent le territoire, amplifient l'expérience humaine et racontent une époque.</p>
+        <p class="muted">Nous croyons à la coopération entre artisans, ingénieurs et commanditaires — un chemin qui assure beauté, durabilité et sens.</p>
+      </div>
+      <div class="col reveal parallax">
+        <div class="visual-card">
+          <img src="bg.jpg" alt="Vision — visuel"/>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects mosaic immersive -->
+  <section id="projets" aria-label="Projets">
+    <div class="wrap reveal">
+      <div class="eyebrow">Projets en lumière</div>
+      <h2>Une sélection qui montre notre portée</h2>
+      <p class="muted">Territoires, hôtellerie, patrimoine et mobilier — des propositions conçues pour durer.</p>
+      <div class="mosaic" style="margin-top:18px">
+        <div class="mosaic-item m1"><img src="bg.jpg" alt="Étude Al-Ula"/></div>
+        <div class="mosaic-item m2"><img src="elfan.png" alt="Chandelier monumental"/></div>
+        <div class="mosaic-item m3"><img src="bg.jpg" alt="Hôtel Beni Abbes"/></div>
+        <div class="mosaic-item m4"><img src="bg.jpg" alt="Villas privées"/></div>
+      </div>
+
+      <div style="display:flex;gap:12px;margin-top:18px;align-items:center">
+        <div style="flex:1">
+          <p class="muted">Chaque image peut s'ouvrir en récit : contexte, enjeux, choix techniques et émotionnels. Cliquez pour lire l'étude complète.</p>
+        </div>
+        <div style="width:220px">
+          <button class="btn primary" onclick="scrollToId('demarche')">Voir notre démarche</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deep-dive story card -->
+  <section aria-label="Étude représentative">
+    <div class="panel reverse">
+      <div class="col reveal parallax">
+        <div class="visual-card">
+          <img src="elfan.png" alt="Lustre — étude"/>
+        </div>
+      </div>
+      <div class="col reveal">
+        <div class="eyebrow">Étude représentative</div>
+        <h2>Le lustre monumental — raconter l'échelle</h2>
+        <p class="lead muted">Face à une commande d'échelle exceptionnelle, nous avons exploré matériaux, structure et savoir-faire artisanal pour créer une pièce qui dialogue avec l'architecture sacrée. Le défi : conserver l'intimité tout en célébrant la grandeur.</p>
+        <ul style="color:var(--muted);margin-top:14px">
+          <li><strong>Approche :</strong> prototypes, collaborations artisanales, calculs structurels.</li>
+          <li><strong>Impact :</strong> un point focal iconique qui réaffirme l'identité du lieu.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline / How we guide -->
+  <section id="demarche" aria-label="Démarche">
+    <div class="wrap reveal">
+      <div class="eyebrow">Démarche</div>
+      <h2>Nous vous guidons, pas à pas</h2>
+      <p class="muted">Un parcours clair pour transformer une idée en expérience bâtie.</p>
+
+      <div class="timeline" style="margin-top:20px">
+        <div class="timeline-track"></div>
+        <div class="timeline-grid" style="margin-top:8px">
+          <div class="pill" style="left:0">1 — Découvrir</div>
+          <div class="pill" style="left:180px">2 — Imaginer</div>
+          <div class="pill" style="left:360px">3 — Concevoir</div>
+          <div class="pill" style="left:540px">4 — Réaliser</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px">
+        <div class="visual-card reveal"><img src="bg.jpg" alt="Découvrir"/><div style="padding:12px"><h3>Découvrir</h3><p class="muted">Audits, relevés, immersion locale.</p></div></div>
+        <div class="visual-card reveal"><img src="bg.jpg" alt="Imaginer"/><div style="padding:12px"><h3>Imaginer</h3><p class="muted">Esquisses, maquettes, scénarios d'usage.</p></div></div>
+        <div class="visual-card reveal"><img src="bg.jpg" alt="Concevoir"/><div style="padding:12px"><h3>Concevoir</h3><p class="muted">Plans techniques, choix matériaux, détails.</p></div></div>
+        <div class="visual-card reveal"><img src="bg.jpg" alt="Réaliser"/><div style="padding:12px"><h3>Réaliser</h3><p class="muted">Suivi chantier et livraison soignée.</p></div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Trust & CTA -->
+  <section aria-label="Confiance et contact">
+    <div class="wrap reveal">
+      <div class="eyebrow">Avec qui nous travaillons</div>
+      <h2>Partenaires, artisans, institutions</h2>
+      <p class="muted">Nous tissons des alliances techniques et culturelles pour donner corps aux projets les plus exigeants.</p>
+
+      <div style="display:flex;gap:14px;align-items:center;margin-top:14px;flex-wrap:wrap">
+        <img src="elfan.png" alt="Logo client" style="height:44px;opacity:0.95"/>
+        <img src="elfan.png" alt="Logo client" style="height:44px;opacity:0.95"/>
+        <img src="elfan.png" alt="Logo client" style="height:44px;opacity:0.95"/>
+      </div>
+
+      <div style="margin-top:24px" class="contact-cta">
+        <div class="left">
+          <h3>Prêt à raconter votre projet ?</h3>
+          <p class="muted">Racontez-nous brièvement votre idée ; nous proposerons un jalon de démarrage : visite, étude ou chiffrage.</p>
+        </div>
+        <div class="right">
+          <button class="btn primary" onclick="scrollToId('contact')">Commencer</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact cinematic -->
+  <section id="contact" aria-label="Contact">
+    <div class="wrap reveal">
+      <div class="eyebrow">Contact</div>
+      <h2>Parlons de votre projet</h2>
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:22px;margin-top:14px">
+        <div>
+          <p class="muted">Envoyez-nous les grandes lignes ou demandez une visite de site. Nous répondons sous 48h.</p>
+          <p style="margin-top:10px"><strong>Email :</strong> contact@elfan.dz<br/><strong>Téléphone :</strong> +213 XX XX XX XX</p>
+        </div>
+        <form onsubmit="submitContact(event)" style="background:white;padding:18px;border-radius:12px;box-shadow:0 18px 40px rgba(11,11,11,0.06)">
+          <label style="font-weight:800">Nom</label>
+          <input name="nom" required style="width:100%;padding:10px;border-radius:10px;border:1px solid #eee;margin-bottom:8px"/>
+          <label style="font-weight:800">Email</label>
+          <input name="email" type="email" required style="width:100%;padding:10px;border-radius:10px;border:1px solid #eee;margin-bottom:8px"/>
+          <label style="font-weight:800">Votre idée (courte)</label>
+          <textarea name="msg" rows="5" style="width:100%;padding:10px;border-radius:10px;border:1px solid #eee;margin-bottom:8px"></textarea>
+          <button class="btn primary" type="submit" style="width:100%">Envoyer</button>
+          <div id="form-msg" style="margin-top:8px;color:var(--muted)"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div><img src="elfan.png" alt="El Fan" style="height:44px"/></div>
+        <div style="color:var(--muted)">© El Fan — Studio d'architecture — Tous droits réservés</div>
+        <div style="color:var(--muted)">Langues: Français • العربية • English</div>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  // Smooth scroll helper
+  function scrollToId(id){
+    var el = document.getElementById(id);
+    if(el) el.scrollIntoView({behavior:'smooth'});
+  }
+
+  // Simple reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, {threshold: 0.12});
+
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // parallax effect
+  window.addEventListener('scroll', ()=>{
+    document.querySelectorAll('.parallax').forEach((el,i)=>{
+      const speed = 0.12 + (i*0.02);
+      const rect = el.getBoundingClientRect();
+      el.style.transform = `translateY(${ -rect.top * speed }px)`;
+    });
+  });
+
+  function submitContact(e){
+    e.preventDefault();
+    const msg = document.getElementById('form-msg');
+    msg.innerText = 'Simulation: message local — merci. (Remplacez par intégration serveur)';
+    setTimeout(()=>msg.innerText='Merci, nous vous répondrons sous 48h.',800);
+  }
+</script>
+
+</body>
+</html>

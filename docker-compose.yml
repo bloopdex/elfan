@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  elfan-website:
+    build: .
+    ports:
+      - "3000:80"
+    container_name: elfan-architecture-site
+    restart: unless-stopped
+    volumes:
+      # Optional: Mount logs for debugging
+      - ./logs:/var/log/nginx
+    environment:
+      - NGINX_HOST=localhost
+      - NGINX_PORT=80
